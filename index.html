@@ -398,15 +398,6 @@
   </div>
 
   <script>
-    // GoatCounter 방문자 집계 실행 함수 (비밀번호 통과 후에만 호출)
-    function loadGoatCounter() {
-      const script = document.createElement("script");
-      script.async = true;
-      script.src = "//gc.zgo.at/count.js";
-      script.setAttribute("data-goatcounter", "https://본인사이트코드.goatcounter.com/count");
-      document.body.appendChild(script);
-    }
-
     // 상단 앱 탭 전환 함수
     function switchApp(appKey) {
       if (appKey === "smartfarm") {
@@ -427,11 +418,7 @@
       if (inputPassword !== correctPassword) {
         alert("비밀번호가 일치하지 않습니다. 메인 화면으로 돌아갑니다.");
         window.location.href = "about:blank";
-        return;
       }
-
-      // 비밀번호 인증 성공 시 접속자 수 집계
-      loadGoatCounter();
     };
 
     // 상세 매뉴얼 토글 함수
@@ -455,6 +442,10 @@
       }
     });
   </script>
+
+  <!-- 페이지가 열리자마자 바로 집계하는 GoatCounter 스크립트 -->
+  <script data-goatcounter="https://windowho.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 
 </body>
 </html>
